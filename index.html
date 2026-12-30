@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>For Sangeeta — My Madam Sarkar 💖</title>
+
+  <!-- Cute Rounded Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- Three.js via CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+<body>
+  <!-- Subtle floating Lego & Batman/Hello Kitty decorative accents -->
+  <div class="bg-studs" aria-hidden="true"></div>
+  <div class="bg-accents" id="bg-accents" aria-hidden="true"></div>
+
+  <!-- Full-screen Celebration / Confetti Canvas -->
+  <canvas id="fx-canvas" aria-hidden="true"></canvas>
+
+  <!-- ==================== PAGE 1: GREETING & 3D BOUQUET ==================== -->
+  <main id="page-1" class="page active">
+    <header class="hero-header">
+      <div class="badge-pill">
+        <span class="mini-bat" aria-hidden="true">🦇</span>
+        <span>A Little Block-Built Surprise</span>
+        <span class="mini-bow" aria-hidden="true">🎀</span>
+      </div>
+      <h1 class="main-heading">Welcome Sangeeta my Madam Sarkar</h1>
+      <p class="sub-hint" id="stage-hint">Tap Batman or the button below for a sweet delivery ✨</p>
+    </header>
+
+    <section class="stage-card glossy-card">
+      <div class="canvas-wrap" id="scene-container">
+        <canvas id="lego-canvas"></canvas>
+        <div class="tap-badge" id="tap-batman-badge">Tap Batman! 🦇</div>
+      </div>
+
+      <div class="stage-controls">
+        <button id="bouquet-btn" class="btn btn-primary" type="button">
+          Click to give Madam Sarkar a bouquet 💐
+        </button>
+
+        <button id="next-btn" class="btn btn-next hidden" type="button">
+          Next ➡️
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== PAGE 2: DATE PROPOSAL ==================== -->
+  <main id="page-2" class="page" aria-hidden="true">
+    <!-- Jumping Voxel Rabbit Background Canvas -->
+    <canvas id="rabbit-canvas" aria-hidden="true"></canvas>
+
+    <section class="proposal-wrap">
+      <article class="proposal-card glossy-card" id="proposal-card">
+        <div class="card-top-decor" aria-hidden="true">
+          <span class="decor-chip">🦇 Dark Knight</span>
+          <span class="block-heart">💗</span>
+          <span class="decor-chip">🎀 Madam Sarkar</span>
+        </div>
+
+        <h2 class="proposal-title">My Dearest Sangeeta,</h2>
+
+        <p class="romantic-text">
+          Every single time I look into your
+          <span class="highlight-eyes">beautiful hazel beach-sand-like eyes</span>,
+          the whole world slows down. Looking into those warm, golden-hazel eyes
+          is the exact reason I fell in love with you—and I still fall a little
+          more every time you smile at me.
+        </p>
+
+        <p class="question-text">Will you go out on a date with me?</p>
+
+        <div class="answer-actions" id="answer-actions">
+          <button id="yes-btn" class="btn btn-yes" type="button">
+            Yes 💖
+          </button>
+          <button id="no-btn" class="btn btn-no" type="button">
+            No 🙈
+          </button>
+        </div>
+      </article>
+
+      <!-- Celebration Card (shown when Yes is clicked) -->
+      <article class="celebration-card glossy-card hidden" id="celebration-card">
+        <div class="celebration-3d-wrap" id="celebration-stage-holder"></div>
+        <h2 class="celebration-title">Yay!! It's a date, Madam Sarkar! ❤️</h2>
+        <p class="celebration-sub">
+          Batman &amp; Hello Kitty are officially celebrating! Can't wait to see
+          those gorgeous hazel eyes light up. 💐✨
+        </p>
+        <button id="replay-btn" class="btn btn-secondary" type="button">
+          Replay Our Little Story 🔄
+        </button>
+      </article>
+    </section>
+  </main>
+
+  <!-- ==================== PINK CONGRATULATIONS POPUP ==================== -->
+  <div id="yes-popup" class="pink-popup-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="popup-title">
+    <div class="pink-popup-box">
+      <div class="popper-row" aria-hidden="true">
+        <span class="popper-icon popper-left">🎉</span>
+        <span class="popper-heart">💖</span>
+        <span class="popper-icon popper-right">🎊</span>
+      </div>
+      <h2 id="popup-title" class="popup-heading">Congratulations! 🎉</h2>
+      <p class="popup-love-msg">
+        I love you so much, Sangeeta! ❤️<br />
+        <span>Yay!! It's officially a date, my Madam Sarkar! 💕</span>
+      </p>
+      <button id="close-popup-btn" class="btn popup-close-btn" type="button">
+        Aww, I Love You Too! 🥰
+      </button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

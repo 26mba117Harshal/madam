@@ -1,0 +1,672 @@
+:root {
+  --pink-light: #ffd1dc;
+  --pink-mid: #ffb3c6;
+  --pink-hot: #ff85a2;
+  --pink-deep: #ff4d79;
+  --white: #ffffff;
+  --ink: #3b2330;
+  --ink-soft: #6f4c5e;
+  --gold: #ffd23f;
+  --shadow-pink: 0 18px 45px rgba(255, 133, 162, 0.28);
+  --shadow-btn: 0 8px 20px rgba(255, 77, 121, 0.32);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  width: 100%;
+  min-height: 100%;
+  font-family: 'Nunito', -apple-system, BlinkMacSystemFont, sans-serif;
+  color: var(--ink);
+  background: linear-gradient(160deg, #fff7fa 0%, #ffe3ec 50%, #ffd1dc 100%);
+  overflow-x: hidden;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* ==================== SUBTLE LEGO-STUD GRID BACKGROUND ==================== */
+.bg-studs {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(circle at 14px 14px, rgba(255, 255, 255, 0.85) 0 5px, rgba(255, 133, 162, 0.14) 5.5px 7px, transparent 7.5px);
+  background-size: 32px 32px;
+  opacity: 0.75;
+}
+
+.bg-accents {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.floating-accent {
+  position: absolute;
+  opacity: 0.22;
+  animation: floatSlow 9s ease-in-out infinite;
+  user-select: none;
+}
+
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-16px) rotate(8deg);
+  }
+}
+
+/* ==================== FULLSCREEN FX CANVAS ==================== */
+#fx-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 80;
+  pointer-events: none;
+}
+
+/* ==================== PAGE CONTAINERS ==================== */
+.page {
+  position: relative;
+  z-index: 2;
+  min-height: 100vh;
+  min-height: 100dvh;
+  width: 100%;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 18px 14px 28px;
+}
+
+.page.active {
+  display: flex;
+  animation: pageFadeIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes pageFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* ==================== GLOSSY CARD ==================== */
+.glossy-card {
+  background: rgba(255, 255, 255, 0.84);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 2.5px solid rgba(255, 255, 255, 0.96);
+  border-radius: 30px;
+  box-shadow:
+    var(--shadow-pink),
+    inset 0 2px 10px rgba(255, 255, 255, 0.95);
+}
+
+/* ==================== PAGE 1: HEADER & 3D STAGE ==================== */
+.hero-header {
+  text-align: center;
+  max-width: 720px;
+  margin-bottom: 14px;
+}
+
+.badge-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 16px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.9);
+  border: 2px solid var(--pink-light);
+  color: var(--pink-deep);
+  font-weight: 800;
+  font-size: 0.82rem;
+  letter-spacing: 0.02em;
+  box-shadow: 0 4px 12px rgba(255, 133, 162, 0.18);
+  margin-bottom: 10px;
+  animation: popIn 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+.main-heading {
+  font-family: 'Fredoka', 'Nunito', sans-serif;
+  font-weight: 700;
+  font-size: clamp(1.65rem, 4.6vw, 2.75rem);
+  line-height: 1.15;
+  color: var(--ink);
+  text-shadow: 0 3px 0 rgba(255, 255, 255, 0.9), 0 6px 18px rgba(255, 133, 162, 0.35);
+  animation: headingEntrance 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes headingEntrance {
+  0% {
+    opacity: 0;
+    transform: translateY(-16px) scale(0.92);
+  }
+  65% {
+    opacity: 1;
+    transform: translateY(3px) scale(1.02);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes popIn {
+  from {
+    opacity: 0;
+    transform: scale(0.85);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.sub-hint {
+  margin-top: 6px;
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: var(--ink-soft);
+}
+
+.stage-card {
+  width: 100%;
+  max-width: 780px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.canvas-wrap {
+  position: relative;
+  width: 100%;
+  height: clamp(290px, 50vh, 430px);
+  border-radius: 22px;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 35%, #ffffff 0%, #ffe9f0 58%, #ffd1dc 100%);
+  border: 2px solid rgba(255, 133, 162, 0.35);
+  box-shadow: inset 0 4px 18px rgba(255, 133, 162, 0.18);
+  touch-action: pan-y;
+}
+
+#lego-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  cursor: pointer;
+}
+
+.tap-badge {
+  position: absolute;
+  top: 12px;
+  left: 14px;
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--ink);
+  font-weight: 800;
+  font-size: 0.8rem;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 2px solid var(--pink-mid);
+  box-shadow: 0 4px 12px rgba(255, 133, 162, 0.22);
+  pointer-events: none;
+  animation: pulseSoft 2.1s ease-in-out infinite;
+}
+
+.tap-badge.done {
+  opacity: 0;
+  transform: scale(0.8);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+@keyframes pulseSoft {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+.stage-controls {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+}
+
+/* ==================== BUTTONS ==================== */
+.btn {
+  font-family: 'Fredoka', 'Nunito', sans-serif;
+  font-weight: 600;
+  font-size: 1.05rem;
+  border: none;
+  border-radius: 999px;
+  padding: 14px 26px;
+  cursor: pointer;
+  transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1),
+              box-shadow 0.2s ease,
+              background 0.2s ease,
+              opacity 0.3s ease;
+  user-select: none;
+  -webkit-user-select: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.btn:active {
+  transform: scale(0.96);
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #ff85a2 0%, #ff5c8a 100%);
+  color: #ffffff;
+  box-shadow: var(--shadow-btn), inset 0 2px 4px rgba(255, 255, 255, 0.45);
+}
+
+.btn-primary:hover:not(:disabled) {
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: 0 12px 26px rgba(255, 77, 121, 0.38);
+}
+
+.btn-primary:disabled {
+  opacity: 0.72;
+  cursor: default;
+}
+
+.btn-next {
+  background: linear-gradient(135deg, #ffffff 0%, #ffe6ee 100%);
+  color: var(--pink-deep);
+  border: 2.5px solid var(--pink-hot);
+  padding: 12px 32px;
+  font-size: 1.12rem;
+  box-shadow: 0 0 22px rgba(255, 133, 162, 0.65), 0 8px 20px rgba(255, 77, 121, 0.22);
+  animation: nextGlow 1.7s ease-in-out infinite;
+}
+
+.btn-next:hover {
+  transform: translateY(-2px) scale(1.04);
+}
+
+@keyframes nextGlow {
+  0%, 100% {
+    box-shadow: 0 0 16px rgba(255, 133, 162, 0.55), 0 8px 18px rgba(255, 77, 121, 0.22);
+  }
+  50% {
+    box-shadow: 0 0 30px rgba(255, 77, 121, 0.85), 0 10px 24px rgba(255, 77, 121, 0.34);
+  }
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* ==================== PAGE 2: PROPOSAL & JUMPING RABBIT ==================== */
+#page-2 {
+  overflow: hidden;
+}
+
+#rabbit-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.proposal-wrap {
+  position: relative;
+  z-index: 5;
+  width: 100%;
+  max-width: 560px;
+  display: flex;
+  justify-content: center;
+}
+
+.proposal-card,
+.celebration-card {
+  width: 100%;
+  padding: 28px 24px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.card-top-decor {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.decor-chip {
+  background: #fff0f4;
+  border: 1.5px solid var(--pink-light);
+  color: var(--ink);
+  font-weight: 800;
+  font-size: 0.8rem;
+  padding: 5px 12px;
+  border-radius: 999px;
+}
+
+.block-heart {
+  font-size: 1.25rem;
+  animation: heartBeat 1.5s ease-in-out infinite;
+}
+
+@keyframes heartBeat {
+  0%, 100% {
+    transform: scale(1);
+  }
+  25% {
+    transform: scale(1.22);
+  }
+  50% {
+    transform: scale(1);
+  }
+  75% {
+    transform: scale(1.16);
+  }
+}
+
+.proposal-title {
+  font-family: 'Fredoka', 'Nunito', sans-serif;
+  font-size: clamp(1.5rem, 4vw, 2.05rem);
+  color: var(--pink-deep);
+}
+
+.romantic-text {
+  font-size: clamp(1rem, 2.6vw, 1.12rem);
+  line-height: 1.7;
+  color: var(--ink-soft);
+  font-weight: 600;
+  max-width: 46ch;
+}
+
+.highlight-eyes {
+  color: #8c5a2b;
+  background: linear-gradient(120deg, rgba(255, 224, 163, 0.55), rgba(255, 209, 220, 0.55));
+  padding: 2px 7px;
+  border-radius: 8px;
+  font-weight: 800;
+}
+
+.question-text {
+  font-family: 'Fredoka', 'Nunito', sans-serif;
+  font-size: clamp(1.3rem, 3.6vw, 1.7rem);
+  font-weight: 700;
+  color: var(--ink);
+  margin-top: 4px;
+}
+
+.answer-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+  min-height: 62px;
+  width: 100%;
+}
+
+.btn-yes {
+  background: linear-gradient(135deg, #ff6b95 0%, #ff3d77 100%);
+  color: #ffffff;
+  font-size: 1.25rem;
+  padding: 15px 38px;
+  box-shadow: 0 10px 26px rgba(255, 61, 119, 0.38), inset 0 2px 5px rgba(255, 255, 255, 0.45);
+}
+
+.btn-yes:hover {
+  transform: translateY(-3px) scale(1.06);
+  box-shadow: 0 14px 32px rgba(255, 61, 119, 0.48);
+}
+
+.btn-no {
+  background: #ffffff;
+  color: var(--ink-soft);
+  border: 2px solid var(--pink-mid);
+  font-size: 1.05rem;
+  padding: 13px 28px;
+  box-shadow: 0 6px 16px rgba(111, 76, 94, 0.12);
+  touch-action: none;
+  z-index: 60;
+}
+
+.btn-no.runaway-active {
+  position: fixed;
+  margin: 0;
+  z-index: 60;
+  transition: left 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+              top 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.25s ease;
+  animation: floatNoBtn 2.2s ease-in-out infinite;
+}
+
+@keyframes floatNoBtn {
+  0%, 100% {
+    margin-top: 0px;
+  }
+  50% {
+    margin-top: -8px;
+  }
+}
+
+/* ==================== CELEBRATION CARD ==================== */
+.celebration-3d-wrap {
+  width: 100%;
+  height: clamp(220px, 34vh, 290px);
+  border-radius: 22px;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 40%, #ffffff 0%, #ffe6ef 65%, #ffd1dc 100%);
+  border: 2px solid rgba(255, 133, 162, 0.4);
+}
+
+.celebration-title {
+  font-family: 'Fredoka', 'Nunito', sans-serif;
+  font-size: clamp(1.45rem, 4vw, 2rem);
+  color: var(--pink-deep);
+}
+
+.celebration-sub {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--ink-soft);
+  max-width: 40ch;
+  line-height: 1.55;
+}
+
+.btn-secondary {
+  background: #ffffff;
+  color: var(--pink-deep);
+  border: 2px solid var(--pink-hot);
+  padding: 11px 24px;
+  font-size: 0.95rem;
+}
+
+.btn-secondary:hover {
+  background: #fff2f6;
+  transform: translateY(-2px);
+}
+
+/* ==================== PINK CONGRATULATIONS POPUP ==================== */
+.pink-popup-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 65;
+  background: rgba(255, 133, 162, 0.35);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  animation: overlayFade 0.3s ease both;
+}
+
+@keyframes overlayFade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.pink-popup-box {
+  width: 100%;
+  max-width: 440px;
+  background: linear-gradient(155deg, #fff0f5 0%, #ffd1dc 52%, #ffb3c6 100%);
+  border: 3px solid #ffffff;
+  border-radius: 32px;
+  padding: 30px 24px;
+  text-align: center;
+  box-shadow:
+    0 24px 60px rgba(255, 77, 121, 0.42),
+    inset 0 3px 12px rgba(255, 255, 255, 0.9);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  animation: popupBounce 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+@keyframes popupBounce {
+  0% {
+    opacity: 0;
+    transform: scale(0.65) translateY(24px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.popper-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  font-size: 2.3rem;
+}
+
+.popper-left {
+  display: inline-block;
+  animation: popperLeft 1.1s ease-in-out infinite;
+}
+
+.popper-right {
+  display: inline-block;
+  animation: popperRight 1.1s ease-in-out infinite;
+}
+
+.popper-heart {
+  display: inline-block;
+  animation: heartBeat 1.3s ease-in-out infinite;
+}
+
+@keyframes popperLeft {
+  0%, 100% {
+    transform: rotate(-10deg) translateY(0);
+  }
+  50% {
+    transform: rotate(12deg) translateY(-8px) scale(1.12);
+  }
+}
+
+@keyframes popperRight {
+  0%, 100% {
+    transform: rotate(10deg) translateY(0);
+  }
+  50% {
+    transform: rotate(-12deg) translateY(-8px) scale(1.12);
+  }
+}
+
+.popup-heading {
+  font-family: 'Fredoka', 'Nunito', sans-serif;
+  font-size: clamp(1.7rem, 5vw, 2.25rem);
+  color: #ffffff;
+  text-shadow: 0 3px 0 #ff4d79, 0 6px 16px rgba(255, 77, 121, 0.35);
+}
+
+.popup-love-msg {
+  font-size: clamp(1.05rem, 3vw, 1.22rem);
+  font-weight: 800;
+  color: var(--ink);
+  line-height: 1.55;
+}
+
+.popup-love-msg span {
+  display: inline-block;
+  margin-top: 6px;
+  color: var(--pink-deep);
+}
+
+.popup-close-btn {
+  margin-top: 6px;
+  background: linear-gradient(135deg, #ff5c8a 0%, #ff3d77 100%);
+  color: #ffffff;
+  border: 2.5px solid #ffffff;
+  padding: 13px 28px;
+  font-size: 1.08rem;
+  box-shadow: 0 10px 24px rgba(255, 61, 119, 0.36);
+}
+
+.popup-close-btn:hover {
+  transform: translateY(-2px) scale(1.04);
+}
+
+/* ==================== MOBILE TWEAKS ==================== */
+@media (max-width: 540px) {
+  .page {
+    padding: 14px 12px 24px;
+  }
+
+  .stage-card {
+    padding: 12px;
+    border-radius: 24px;
+  }
+
+  .proposal-card,
+  .celebration-card {
+    padding: 22px 18px;
+    border-radius: 24px;
+  }
+
+  .btn-primary {
+    width: 100%;
+    font-size: 0.98rem;
+    padding: 13px 18px;
+  }
+
+  .btn-yes {
+    padding: 14px 32px;
+    font-size: 1.15rem;
+  }
+}
